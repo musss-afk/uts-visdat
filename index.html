@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard COVID-19 Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    
+    <div class="container">
+        <header class="main-header">
+            <h1>Dashboard Peta Interaktif COVID-19 Indonesia</h1>
+            <p>Eksplorasi data geospasial dan temporal dari Maret 2020 hingga September 2022</p>
+        </header>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="metric-select">Pilih Metrik Peta:</label>
+                <select id="metric-select">
+                    <option value="New Cases" selected>Kasus Baru</option>
+                    <option value="New Deaths">Kematian Baru</option>
+                    <option value="Total Cases">Total Kasus</option>
+                    <option value="Total Deaths">Total Kematian</option>
+                </select>
+            </div>
+            <div class="control-group-slider">
+                <button id="play-pause-button">Play</button>
+                <span id="date-display"></span>
+                <input type="range" id="date-slider" class="slider" min="0" max="100" value="0">
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div id="map-container">
+                <svg id="map-chart"></svg>
+                <div id="legend-container">
+                    <svg id="legend-chart"></svg>
+                </div>
+            </div>
+            <div id="context-chart-container">
+                <h3>Tren 5 Provinsi Teratas (Mingguan)</h3>
+                <svg id="context-chart"></svg>
+                <div id="timeline-legend-container"></div>
+            </div>
+        </div>
+
+        <div class="kpi-container">
+            <div class="kpi-card">
+                <h4>Kasus Baru (Nasional)</h4>
+                <div id="kpi-new-cases" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <h4>Kematian Baru (Nasional)</h4>
+                <div id="kpi-new-deaths" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <h4>Total Kasus (Nasional)</h4>
+                <div id="kpi-total-cases" class="kpi-value">0</div>
+            </div>
+            <div class="kpi-card">
+                <h4>Total Kematian (Nasional)</h4>
+                <div id="kpi-total-deaths" class="kpi-value">0</div>
+            </div>
+        </div>
+
+        <div class="description-container">
+            <h2>Tentang Visualisasi Ini</h2>
+            <div class="description-content">
+                <div class="description-column">
+                    <h4>Tujuan</h4>
+                    <p>Dashboard ini dirancang untuk memvisualisasikan penyebaran pandemi COVID-19 di seluruh provinsi Indonesia. Fokus utamanya adalah melacak dampak geografis dari hari ke hari (melalui peta) dan menganalisis tren temporal dari gelombang-gelombang besar (melalui grafik timeline).</p>
+                </div>
+                <div class="description-column">
+                    <h4>Cara Menggunakan</h4>
+                    <ul>
+                        <li><b>Peta Interaktif:</b> Klik pada provinsi mana pun untuk melihat detail data dalam pop-up. Gunakan *scroll wheel* untuk zoom dan seret untuk menggeser (pan) peta.</li>
+                        <li><b>Filter Metrik:</b> Gunakan *dropdown* 'Pilih Metrik Peta' untuk mengubah data yang ditampilkan di peta (misal: 'Kasus Baru' atau 'Total Kematian').</li>
+                        <li><b>Timeline Tren:</b> Grafik di sebelah kanan menunjukkan tren untuk 5 provinsi teratas berdasarkan metrik yang Anda pilih. Arahkan kursor ke grafik untuk melihat detail.</li>
+                        <li><b>Brush & Filter Waktu:</b> Klik dan seret pada area grafik timeline untuk memilih rentang waktu tertentu. Peta dan slider akan otomatis terfilter.</li>
+                        <li><b>Animasi:</b> Tekan tombol 'Play' untuk melihat evolusi pandemi dari hari ke hari di peta secara otomatis.</li>
+                    </ul>
+                </div>
+                <div class="description-column">
+                    <h4>Sumber Data</h4>
+                    <p>Visualisasi ini dibuat murni menggunakan D3.js dan hanya mengandalkan file statis, tanpa *server-side*. Data berasal dari dua sumber:</p>
+                    <ul>
+                        <li><b>Data Kasus:</b> <code>covid_indonesia_province_cleaned.csv</code></li>
+                        <li><b>Data Peta:</b> <code>indonesia-provinces.json</code></li>
+                    </ul>
+                    <p>Data yang ditampilkan mencakup periode dari <b>Maret 2020</b> hingga <b>September 2022</b>.</p>
+                </div>
+            </div>
+        </div>
+        </div> <div id="modal-overlay">
+        <div id="modal-content">
+            <button id="modal-close">×</button>
+            <div id="modal-body">
+                <div class="modal-top-section">
+                    <div id="modal-map-container">
+                        <svg id="modal-map"></svg>
+                    </div>
+                    <div id="modal-info-container">
+                        <h2 id="modal-title">Nama Provinsi</h2>
+                        <p id="modal-date" class="date">Tanggal</p>
+                        </div>
+                </div>
+                <div id="modal-description-container">
+                    <h3>Deskripsi Situasi</h3>
+                    <p id="modal-description-text">Analisis singkat tentang data...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="timeline-tooltip"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
